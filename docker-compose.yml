@@ -1,0 +1,30 @@
+services:
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:3.9.3
+    container_name: valhalla
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./custom_files:/custom_files
+    environment:
+      # URL dữ liệu OpenStreetMap (.osm.pbf) — có thể truyền nhiều URL cách nhau bằng dấu cách
+      - tile_urls=https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+      # Bỏ qua bước build lại khi đã có tiles trong ./custom_files
+      - use_tiles_ignore_pbf=True
+      # Build tiêu chuẩn: admins, time_zones, đóng gói tar để khởi động nhanh hơn
+      - build_admins=True
+      - build_time_zones=True
+      - build_tar=True
+      - build_elevation=False
+      - build_transit=False
+      - force_rebuild=False
+      - serve_tiles=True
+      # Số luồng xử lý (build & serve)
+      - server_threads=4
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8002/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s

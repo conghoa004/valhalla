@@ -1,0 +1,24 @@
+# Valhalla data, downloaded OSM extracts, and built routing tiles
+custom_files/
+
+# Generated / temporary files
+*.bak
+*.log
+*.tmp
+
+# Local environment and Docker Compose overrides
+.env
+.env.*
+docker-compose.override.yml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# React Web UI build & dependencies
+web/node_modules/
+web/dist/
+
