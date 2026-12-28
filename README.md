@@ -6,6 +6,8 @@ Docker deployment of [Valhalla](https://github.com/valhalla/valhalla) (`ghcr.io/
 
 ## About
 
+![Valhalla Studio Web UI](web/map.png)
+
 This repository provides a ready-to-run local routing stack and interactive developer playground based on the open-source **Valhalla** routing engine. It supports:
 
 - **Turn-by-turn navigation & multi-stop optimization:** Route planning and TSP waypoint reordering (`route`, `optimized_route`) across multiple travel modes (`auto`, `motorcycle`, `motor_scooter`, `bicycle`, `pedestrian`, `bus`, `truck`) with Vietnamese (`vi-VN`) and English (`en-US`) instructions.

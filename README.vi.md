@@ -6,6 +6,8 @@ Triển khai [Valhalla](https://github.com/valhalla/valhalla) bằng Docker (`gh
 
 ## Giới thiệu
 
+![Valhalla Studio Web UI](web/map.png)
+
 Repository này cung cấp sẵn môi trường chạy cục bộ và giao diện kiểm thử trực quan cho **Valhalla** (routing engine mã nguồn mở), hỗ trợ:
 
 - **Chỉ đường & tối ưu lộ trình:** Dẫn đường từng bước và sắp xếp thứ tự ghé thăm nhiều điểm (`route`, `optimized_route`) cho nhiều loại phương tiện (`auto`, `motorcycle`, `motor_scooter`, `bicycle`, `pedestrian`, `bus`, `truck`), hỗ trợ tiếng Việt (`vi-VN`) và tiếng Anh (`en-US`).
