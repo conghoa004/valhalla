@@ -4,6 +4,16 @@
 
 Triển khai [Valhalla](https://github.com/valhalla/valhalla) bằng Docker (`ghcr.io/valhalla/valhalla-scripted:3.9.3`) cấu hình sẵn cho bản đồ **Việt Nam** (`vietnam-latest.osm.pbf`), kèm theo **Valhalla Studio** — giao diện Web UI hiện đại viết bằng React 19 + Vite + Tailwind CSS v4 + Leaflet để kiểm thử trực quan cả 13 endpoint API của Valhalla.
 
+## Giới thiệu
+
+Repository này cung cấp sẵn môi trường chạy cục bộ và giao diện kiểm thử trực quan cho **Valhalla** (routing engine mã nguồn mở), hỗ trợ:
+
+- **Chỉ đường & tối ưu lộ trình:** Dẫn đường từng bước và sắp xếp thứ tự ghé thăm nhiều điểm (`route`, `optimized_route`) cho nhiều loại phương tiện (`auto`, `motorcycle`, `motor_scooter`, `bicycle`, `pedestrian`, `bus`, `truck`), hỗ trợ tiếng Việt (`vi-VN`) và tiếng Anh (`en-US`).
+- **Ma trận khoảng cách & điểm hội tụ:** Tính bảng khoảng cách/thời gian giữa nhiều điểm đi – điểm đến (`sources_to_targets`) và tìm điểm gặp mặt tối ưu (`centroid`).
+- **Phân tích vùng tiếp cận & tra cứu dữ liệu:** Tính vùng đẳng thời/đẳng cự (`isochrone`), tìm cạnh/nút đường gần nhất (`locate`), lấy độ cao địa hình (`height`, khi bật) và kiểm tra dữ liệu giao thông công cộng GTFS (`transit_available`).
+- **Khớp GPS & debug đồ thị:** Map matching chuỗi tọa độ GPS (`trace_route`, `trace_attributes`), xuất GeoJSON các cạnh thuật toán đã duyệt (`expansion`) và tải Mapbox Vector Tile (`tile`).
+- **Kiểm thử trực quan trên trình duyệt:** Chỉnh sửa Form/JSON, kéo thả pin trên bản đồ, xem tóm tắt kết quả, copy lệnh `cURL` và xem lại lịch sử request.
+
 ## Tính năng nổi bật
 
 - **Triển khai Docker cố định phiên bản:** Sử dụng `ghcr.io/valhalla/valhalla-scripted:3.9.3`, lưu dữ liệu bền vững tại `./custom_files` (kèm `admins.sqlite`, `timezones.sqlite` và `valhalla_tiles.tar` để khởi động lại nhanh).

@@ -4,6 +4,16 @@
 
 Docker deployment of [Valhalla](https://github.com/valhalla/valhalla) (`ghcr.io/valhalla/valhalla-scripted:3.9.3`) preconfigured for **Vietnam** (`vietnam-latest.osm.pbf`), paired with **Valhalla Studio** — a modern React 19 + Vite + Tailwind CSS v4 + Leaflet Web UI for testing all 13 Valhalla API endpoints interactively.
 
+## About
+
+This repository provides a ready-to-run local routing stack and interactive developer playground based on the open-source **Valhalla** routing engine. It supports:
+
+- **Turn-by-turn navigation & multi-stop optimization:** Route planning and TSP waypoint reordering (`route`, `optimized_route`) across multiple travel modes (`auto`, `motorcycle`, `motor_scooter`, `bicycle`, `pedestrian`, `bus`, `truck`) with Vietnamese (`vi-VN`) and English (`en-US`) instructions.
+- **Distance & time matrices:** Many-to-many travel time/distance tables (`sources_to_targets`) and optimal least-cost meeting points (`centroid`).
+- **Reachability & spatial analysis:** Time/distance contour polygons (`isochrone`), road network lookup (`locate`), elevation profiling (`height`, when enabled), and GTFS transit availability checks (`transit_available`).
+- **GPS map matching & graph debugging:** Snapping raw GPS traces to roads (`trace_route`, `trace_attributes`), inspecting visited graph edges (`expansion`), and downloading Mapbox Vector Tiles (`tile`).
+- **Interactive testing UI:** Visually edit requests, drag waypoints, inspect responses, copy `cURL` commands, and browse request history directly in the browser.
+
 ## Features
 
 - **Pinned Docker Deployment:** Uses `ghcr.io/valhalla/valhalla-scripted:3.9.3` with persistent storage under `./custom_files` (includes `admins.sqlite`, `timezones.sqlite`, and packaged `valhalla_tiles.tar` for fast restarts).
